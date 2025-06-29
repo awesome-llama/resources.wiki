@@ -24,6 +24,44 @@ Labels must start with the `@` symbol. This is followed by 1 or more alphanumeri
 @loop_start;
 ```
 
+Many instructions have arguments that take values. There are two literal types: numbers and strings. They are not distinguished any differently from how Scratch handles them. Casting is handled by Scratch. You may also use variables in the arguments by instead writing a name starting with a letter or underscore. Variables are automatically created.
+To initalise a variable to a particular value, use the `set` instruction or any similar instruction that writes a value to a given variable.
+
+```
+set var1 5;   # set var1 to the number 5;
+set var2 "hello";   # set var1 to the string "hello";
+set var3 var1;   # copy the value from var1 into var3;
+add var4 3 4;   # set var4 to the number 7 (by adding 3 and 4);
+mul var5 var1 var2;   # multiply var1 and var2 and write the result to var5;
+```
+
+In many other programming languages the above lines would be equivalent to:
+```js
+var1 = 5;
+var2 = "hello";
+var3 = var1;
+var4 = 3 + 4;
+var5 = var1 * var2;
+```
+
+Variables should be initalised with a value before they are used. It isn't an error to do so, though the behaviour is not defined. It may be an empty string, or it may be something else.
+
+```
+set var1 3.4;
+add var3 var1 var2; # not recommended, var2 was not initalised with a value;
+```
+
+
+
+# Instructions
+
+The full list of instructions are in `src/lang/instructions.py`.
+
+Argument symbol | Meaning
+--- | ---
+L | Label
+V | Value, either a literal or variable
+A | Variable only (a memory address)
 
 
 # Examples
