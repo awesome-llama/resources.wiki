@@ -1,6 +1,32 @@
-A purpose-build low-level assembly language is provided. This allows you to make your own custom generators without needing to edit the project. The design of the language favours instruction execution speed in Scratch.
+A purpose-built low-level assembly language is provided. This allows you to make your own custom generators without needing to edit the project. The design of the language favours instruction execution speed in Scratch. The data types are also similar to Scratch and Scratch is responsible for type casting.
 
-All lines, including comments, must end with a semicolon `;`. The language does not rely on newlines or indentation as it may be inputted through a Scratch ask-and-wait block.
+# Syntax
+
+Statements are separated by semicolons `;`. The language does not rely on newlines or indentation as it may be inputted through a Scratch ask-and-wait block. Comments also must be ended with semicolons.
+
+There are 3 kinds of statements: instructions, comments, and labels. Instructions are for code that executes. Comments are for providing human-readable documentation to the code and have no impact on execution speed. Labels are locations that the instruction pointer may jump to through use of a jump instruction.
+
+An instruction consists of a name followed by a number of arguments, separated by spaces. The following prints the string `Hello, world!` to the output list:
+
+```
+print "Hello, world!";
+```
+
+Comments start with the `#` symbol and may follow with any characters, until a semicolon indicating the end of the comment.
+
+```
+# This is a comment!;
+```
+
+Labels must start with the `@` symbol. This is followed by 1 or more alphanumeric characters. Don't forget to end the statement with a semicolon.
+
+```
+@loop_start;
+```
+
+
+
+# Examples
 
 ### Fibonacci
 
