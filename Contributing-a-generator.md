@@ -10,6 +10,8 @@ A generator is not complete without the user interface. This is set up through t
 
 ## Simple code example
 
+### Generator (`src/generator.gs`)
+
 The following code creates a canvas with ground and a single sphere in the center...
 
 ```
@@ -22,7 +24,7 @@ on "gen.sphere.run" {
     generate_sphere UI_return[1], UI_return[2], UI_return[3], UI_return[4];
 }
 proc generate_sphere canvas_size, ground_color, sphere_radius, sphere_color {
-    reset_generator $canvas_size*2, $canvas_size*2, $sphere_radius*2;
+    reset_generator $canvas_size, $canvas_size, $sphere_radius*2;
     
     set_depositor_from_number $ground_color;
     draw_base_layer;
@@ -43,3 +45,35 @@ proc generate_sphere canvas_size, ground_color, sphere_radius, sphere_color {
 * `draw_base_layer` draws a 1 voxel thick floor along the lowest Z coordinate, using the depositor.
 * `draw_sphere` draws a sphere using the depositor.
 * `generator_finished` must be called at the end of the generator. You may treat it as a "black box"; you do not need to know what it does. (though as of writing, it resets the camera)
+
+
+### UI (`src/UI/UI_creator.py`)
+
+```python
+panels['menu.gen'] = Container([
+    Label.title('Generate'),
+    Separator(),
+    # (other buttons omitted for readability)
+    btn_menu_set_page('Sphere', 'gen.sphere'),
+    # (other buttons omitted for readability)
+])
+```
+
+
+```python
+panels['gen.sphere'] = Container([
+    Label.title('Sphere'),
+    Separator(),
+    Expander('Canvas', '', True, [
+        Value.canvas_size('Canvas size', 'gen.sphere.canvas_size', 64),
+        Color('Ground color', 'gen.sphere.ground_col', '#aaaaaa'),
+    ]),
+    Expander('Sphere', '', True, [
+        Value('Sphere radius', 'gen.sphere.sphere_radius', 4, 1, 16, 0, 256, snap_frac=1),
+        Color('Sphere color', 'gen.sphere.sphere_color', '#00ff00'),
+    ]),
+    Button('Generate', 'gen.sphere.run'),
+])
+```
+
+* The side bar as you see it only shows one "panel" (or "page") at a time. To display UI elements on a page, use a `Container` element and add it to the `panels` dictionary. The panel that lists all the generator buttons is under the key `menu.gen`. In the example, `gen.sphere` is the page with the settings related to the sphere generator. 
