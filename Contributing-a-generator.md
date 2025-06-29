@@ -30,7 +30,7 @@ proc generate_sphere canvas_size, ground_color, sphere_radius, sphere_color {
     draw_base_layer;
     
     set_depositor_from_number $sphere_color;
-    draw_sphere $canvas_size, $canvas_size, $sphere_radius, $sphere_radius;
+    draw_sphere $canvas_size/2, $canvas_size/2, $sphere_radius, $sphere_radius;
     
     generator_finished;
 }
