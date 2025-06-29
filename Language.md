@@ -102,27 +102,27 @@ Instruction | Description
 `round A V;` | Round a value to the nearest whole number
 `floor A V;` | Round a value down to a whole number
 `ceil A V;` | Round a value up to a whole number
-`sqrt A V;` | desc
-`sin A V;` | desc
-`cos A V;` | desc
-`tan A V;` | desc
-`asin A V;` | desc
-`acos A V;` | desc
-`atan A V;` | desc
-`ln A V;` | desc
-`log A V;` | desc
-`antiln A V;` | desc
-`antilog A V;` | desc
-`min A V V;` | desc
-`max A V V;` | desc
-`random A V V;` | desc
-`atan2 A V V;` | desc
-`mag2 A V V;` | desc
-`letter_of A V V;` | desc
-`join A V V;` | desc
-`lerp A V V V;` | desc
-`unlerp A V V V;` | desc
-`select A V V V;` | desc
+`sqrt A V;` | Square root
+`sin A V;` | Sine
+`cos A V;` | Cosine
+`tan A V;` | Tangent
+`asin A V;` | Arcsin
+`acos A V;` | Arccos
+`atan A V;` | Arctan
+`ln A V;` | Natural logarithm 
+`log A V;` | Base 10 logarithm 
+`antiln A V;` | e^x
+`antilog A V;` | 10^x
+`min A V V;` | Minimum of two values
+`max A V V;` | Maximum of two values
+`random A V V;` | Pick a random number. Same behaviour as Scratch.
+`atan2 A V V;` | Angle from 2D vector (east-counter-clockwise)
+`mag2 A V V;` | Magnitude of a 2D vector
+`letter_of A V V;` | Get a character from a string
+`join A V V;` | Concatenate two strings
+`lerp A V V V;` | a, b, t. Linear interpolation. Allows for reversed intervals.
+`unlerp A V V V;` | Opposite of linear interpolation.
+`select A V V V;` | Pick value
 
 ### Project
 
