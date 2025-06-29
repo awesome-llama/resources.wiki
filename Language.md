@@ -1,4 +1,6 @@
-A purpose-built low-level assembly language is provided. This allows you to make your own custom generators without needing to edit the project. The design of the language favours instruction execution speed in Scratch. The data types are also similar to Scratch and Scratch is responsible for type casting.
+**This is an experimental feature. Some instructions may change but overall the language should be easy to migrate to any new version. The most likely future changes would really be adding more instructions for other features.**
+
+A purpose-built low-level assembly language is provided. This allows you to make your own custom generators without needing to edit the project. The design of the language favours instruction execution speed in Scratch. The data types are also similar to Scratch and Scratch is responsible for type casting. It is not case-sensitive.
 
 # Syntax
 
@@ -62,6 +64,90 @@ Argument symbol | Meaning
 L | Label
 V | Value, either a literal or variable
 A | Variable only (a memory address)
+
+
+### Branching
+
+Instruction | Description
+--- | ---
+`jump L;` | Jump to a label
+`jump_if_true L V;` | Jump to the given label if the condition is true
+`jump_if_false L V;` | Jump to the given label if the condition is false
+`jump_by V;` | Jump over a number of instructions
+`call L;` | Jump to a subroutine with the intention of returning back after it finishes. The `return` instruction must be called to jump back.
+`return;` | Return to where the most recent subroutine was called from.
+
+### Simple operations
+
+Instruction | Description
+--- | ---
+`set A V;` | Set the variable to a value
+`inc A;` | Increment the variable by 1
+`dec A;` | Decrement the variable by 1
+`add A V V;` | Add two values
+`sub A V V;` | Subtract
+`mul A V V;` | Multiply
+`div A V V;` | Divide
+`mod A V V;` | Modulo (remainder of division)
+`pow A V V;` | Power
+`eq A V V;` | Equality
+`lt A V V;` | Less than
+`gt A V V;` | Greater than
+`lteq A V V;` | Less than or equal to
+`gteq A V V;` | Greater than or equal to
+`and A V V;` | Boolean AND
+`or A V V;` | Boolean OR
+`not A V;` | Boolean NOT
+`abs A V;` | Absolute value (makes a number positive)
+`round A V;` | Round a value to the nearest whole number
+`floor A V;` | Round a value down to a whole number
+`ceil A V;` | Round a value up to a whole number
+`sqrt A V;` | desc
+`sin A V;` | desc
+`cos A V;` | desc
+`tan A V;` | desc
+`asin A V;` | desc
+`acos A V;` | desc
+`atan A V;` | desc
+`ln A V;` | desc
+`log A V;` | desc
+`antiln A V;` | desc
+`antilog A V;` | desc
+`min A V V;` | desc
+`max A V V;` | desc
+`random A V V;` | desc
+`atan2 A V V;` | desc
+`mag2 A V V;` | desc
+`letter_of A V V;` | desc
+`join A V V;` | desc
+`lerp A V V V;` | desc
+`unlerp A V V V;` | desc
+`select A V V V;` | desc
+
+### Project
+
+Instruction | Description
+--- | ---
+`print V;` | desc
+`clear_canvas V V V;` | desc
+`get_canvas_size A A A;` | desc
+`add_canvas_as_template;` | desc
+`reset_depositor;` | desc
+`set_depositor_to_air;` | desc
+`set_depositor_from_sRGB V V V;` | desc
+`set_depositor_from_HSV V V V;` | desc
+`set_depositor_from_voxel V V V;` | desc
+`set_depositor_to_template V V V V;` | desc
+`set_depositor_opacity V;` | desc
+`set_depositor_emission V;` | desc
+`get_depositor A A A A A;` | desc
+`set_voxel V V V;` | desc
+`draw_ray V V V V V V V;` | desc
+`draw_cuboid_corner_size V V V V V V;` | desc
+`draw_sphere V V V V;` | desc
+`draw_cylinder V V V V V;` | desc
+`generate_value_noise V V V V V;` | desc
+
 
 
 # Examples
