@@ -4,7 +4,7 @@ A purpose-built low-level assembly language is provided. This allows you to make
 
 Statements are separated by semicolons `;`. The language does not rely on newlines or indentation as it may be inputted through a Scratch ask-and-wait block. Comments also must be ended with semicolons.
 
-There are 3 kinds of statements: instructions, comments, and labels. Instructions are for code that executes. Comments are for providing human-readable documentation to the code and have no impact on execution speed. Labels are locations that the instruction pointer may jump to through use of a jump instruction.
+There are 3 kinds of statements: instructions, comments, and labels. Instructions are for code that executes. Comments are for providing human-readable documentation to the code and have no impact on execution speed. Labels are locations that the instruction pointer may jump to through use of a jump instruction. Labels are the only way to create branching code.
 
 An instruction consists of a name followed by a number of arguments, separated by spaces. The following prints the string `Hello, world!` to the output list:
 
@@ -50,6 +50,7 @@ set i 0;
 ```
 set canvas_size_x 12;
 set canvas_size_y 12;
+
 clear_canvas canvas_size_x canvas_size_y 1;
 set iy 0;
 @loop_start_y;
@@ -108,5 +109,89 @@ set iy 0;
 
 	inc iy;
 	lt res iy grid_size_y;
+	jump_if_true @loop_start_y res;
+```
+
+### Mandelbrot set
+
+```
+set canvas_size_x 128;
+set canvas_size_y 128;
+set max_iterations 100;
+set cam_x -0.5;
+set cam_y 0.0;
+set zoom 0.3;
+
+div ox canvas_size_x 2;
+div oy canvas_size_y 2;
+max canvas_size_max canvas_size_x canvas_size_y;
+print canvas_size_max;
+max max_iterations max_iterations 1;
+clear_canvas canvas_size_x canvas_size_y 1;
+
+set iy 0;
+@loop_start_y;
+	sub y0 iy oy;
+	div y0 y0 canvas_size_max;
+	div y0 y0 zoom;
+	add y0 y0 cam_y;
+	
+	set ix 0;
+	@loop_start_x;
+		sub x0 ix ox;
+		div x0 x0 canvas_size_max;
+		div x0 x0 zoom;
+		add x0 x0 cam_x;
+		
+		set x x0;
+		set y y0;
+		set iterations 0;
+		@loop_start_iterations;
+			
+			mul x_squared x x;
+			mul y_squared y y;
+			sub res x_squared y_squared;
+			add xtemp res x0;
+			
+			mul res 2 x;
+			mul res res y;
+			add y res y0;
+			
+			set x xtemp;
+			
+			inc iterations;
+			
+			add res x_squared y_squared;
+			gt res res 4;
+			jump_if_true @iteration_end res;
+			
+			gteq res iterations max_iterations;
+			jump_if_true @iteration_end res;
+			
+			jump @loop_start_iterations;
+			
+		@iteration_end;
+		
+		gteq res iterations max_iterations;
+		jump_if_true @black res;
+		
+		@gradient;
+			div res iterations 20;
+			min res res 1;
+			set_depositor_from_HSV res res 1;
+			jump @set_voxel;
+		
+		@black;
+			set_depositor_from_sRGB 0 0 0;
+		
+		@set_voxel;
+		set_voxel ix iy 0;
+		
+		inc ix;
+		lt res ix canvas_size_x;
+		jump_if_true @loop_start_x res;
+	
+	inc iy;
+	lt res iy canvas_size_y;
 	jump_if_true @loop_start_y res;
 ```
