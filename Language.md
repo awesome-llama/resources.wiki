@@ -122,26 +122,26 @@ Instruction | Description
 `join A V V;` | Concatenate two strings
 `lerp A V V V;` | a, b, t. Linear interpolation. Allows for reversed intervals.
 `unlerp A V V V;` | Opposite of linear interpolation.
-`select A V V V;` | Pick value
+`select A V V V;` | condition, a, b. Pick value a if condition is true, else b.
 
 ### Project
 
 Instruction | Description
 --- | ---
-`print V;` | desc
-`clear_canvas V V V;` | desc
-`get_canvas_size A A A;` | desc
-`add_canvas_as_template;` | desc
-`reset_depositor;` | desc
-`set_depositor_to_air;` | desc
-`set_depositor_from_sRGB V V V;` | desc
-`set_depositor_from_HSV V V V;` | desc
-`set_depositor_from_voxel V V V;` | desc
-`set_depositor_to_template V V V V;` | desc
-`set_depositor_opacity V;` | desc
-`set_depositor_emission V;` | desc
-`get_depositor A A A A A;` | desc
-`set_voxel V V V;` | desc
+`print V;` | print a value to the output list
+`clear_canvas V V V;` | clear the canvas and give it new dimensions
+`get_canvas_size A A A;` | get the dimensions of the canvas and write the values to 3 variables.
+`add_canvas_as_template;` | add the current canvas as a depositor template
+`reset_depositor;` | reset depositor to default values
+`set_depositor_to_air;` | set the depositor to air (has 0 opacity)
+`set_depositor_from_sRGB V V V;` | set the depositor to an opaque voxel with rgb values
+`set_depositor_from_HSV V V V;` | set the depositor to an opaque voxel from hsv
+`set_depositor_from_voxel V V V;` | x, y, z. set the depositor to a voxel copied from the canvas at a particular coordinate.
+`set_depositor_to_template V V V V;` | index, ox, oy, oz. Set the depositor to draw from a template. 
+`set_depositor_opacity V;` | set depositor opacity, no other property affected
+`set_depositor_emission V;` | set depositor emission, no other property affected
+`get_depositor A A A A A;` | get the depositor voxel data r, g, b, opacity, emission. Write to 5 variables.
+`set_voxel V V V;` | draw a single voxel at a coordinate
 `draw_ray V V V V V V V;` | desc
 `draw_cuboid_corner_size V V V V V V;` | desc
 `draw_sphere V V V V;` | desc
