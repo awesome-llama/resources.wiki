@@ -134,19 +134,19 @@ Instruction | Description
 `add_canvas_as_template;` | add the current canvas as a depositor template
 `reset_depositor;` | reset depositor to default values
 `set_depositor_to_air;` | set the depositor to air (has 0 opacity)
-`set_depositor_from_sRGB V V V;` | set the depositor to an opaque voxel with rgb values
-`set_depositor_from_HSV V V V;` | set the depositor to an opaque voxel from hsv
-`set_depositor_from_voxel V V V;` | x, y, z. set the depositor to a voxel copied from the canvas at a particular coordinate.
-`set_depositor_to_template V V V V;` | index, ox, oy, oz. Set the depositor to draw from a template. 
+`set_depositor_from_sRGB V V V;` | r, g, b. Set the depositor to an opaque voxel with rgb values
+`set_depositor_from_HSV V V V;` | h, s, v. Set the depositor to an opaque voxel from hsv
+`set_depositor_from_voxel V V V;` | x, y, z. Set the depositor to a voxel copied from the canvas at a particular coordinate.
+`set_depositor_to_template V V V V;` | index, ox, oy, oz. Set the depositor to draw from a template. The last 3 arguments offset the template.
 `set_depositor_opacity V;` | set depositor opacity, no other property affected
 `set_depositor_emission V;` | set depositor emission, no other property affected
 `get_depositor A A A A A;` | get the depositor voxel data r, g, b, opacity, emission. Write to 5 variables.
-`set_voxel V V V;` | draw a single voxel at a coordinate
-`draw_ray V V V V V V V;` | desc
-`draw_cuboid_corner_size V V V V V V;` | desc
-`draw_sphere V V V V;` | desc
-`draw_cylinder V V V V V;` | desc
-`generate_value_noise V V V V V;` | desc
+`set_voxel V V V;` | x, y, z. Draw a single voxel at a coordinate.
+`draw_ray V V V V V V V;` | x, y, z, dx, dy, dz, length. Draw a single-voxel thick line from a start point, in a direction, with a given length.
+`draw_cuboid_corner_size V V V V V V;` | x, y, z, size_x, size_y, size_z. Draw a solid cuboid starting from a point, going in the positive axis directions.
+`draw_sphere V V V V;` | x, y, z, radius. Draw a filled sphere.
+`draw_cylinder V V V V V;` | x, y, z, radius, height. Draw a filled cylinder.
+`generate_value_noise V V V V V;` | Generate a canvas of greyscale value noise.
 
 
 
